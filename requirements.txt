@@ -1,0 +1,5 @@
+flask>=3.0
+requests>=2.31
+websocket-client>=1.7
+pandas>=2.0
+xlrd>=2.0

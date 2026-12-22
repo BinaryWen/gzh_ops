@@ -1,0 +1,26 @@
+# Local data may contain account analytics and exports.
+data/
+
+# Python virtual environment and cache.
+.venv/
+__pycache__/
+*.pyc
+
+# Local credentials and environment configuration.
+.secrets/
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+cookies.txt
+cookies.json
+token.txt
+token.json
+
+# Local logs.
+*.log

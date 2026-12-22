@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公众号工作台</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="19" y1="12" x2="5" y2="12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+</svg>
+
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-seal">Ciallo</div>
+      <div class="brand-words"><span>公众号工作台</span></div>
+    </div>
+
+    <div class="account-card" id="account-card" title="点击编辑公众号信息">
+      <div class="account-avatar" id="account-avatar">公</div>
+      <div class="account-info">
+        <div class="account-name" id="account-name">加载中…</div>
+        <div class="account-tagline" id="account-tagline">内容与数据工作台</div>
+        <div class="account-badge"><span class="dot" id="source-dot"></span><span id="source-label">读取中</span></div>
+      </div>
+      <button class="icon-btn account-edit" id="btn-edit-account" title="编辑公众号信息" aria-label="编辑公众号信息"><svg class="ic"><use href="#i-edit"></use></svg></button>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <button class="nav-item active" data-view="overview"><svg class="ic"><use href="#i-grid"></use></svg><span>数据总览</span></button>
+      <button class="nav-item" data-view="articles"><svg class="ic"><use href="#i-file"></use></svg><span>内容库</span><em class="nav-count" id="nav-art-count">0</em></button>
+      <button class="nav-item" data-view="collect"><svg class="ic"><use href="#i-cloud"></use></svg><span>数据采集</span><i class="nav-live-dot" id="nav-sync-dot"></i></button>
+      <div class="nav-label">创作与交付</div>
+      <button class="nav-item" data-view="studio"><svg class="ic"><use href="#i-edit"></use></svg><span>内容工坊</span></button>
+      <button class="nav-item" data-view="exports"><svg class="ic"><use href="#i-chart"></use></svg><span>导出与看板</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-sync-card">
+        <div class="side-sync-top"><span class="side-sync-title">数据仓库</span><span class="side-sync-time" id="side-sync-time">—</span></div>
+        <div class="side-sync-meta" id="side-sync-meta">等待读取</div>
+      </div>
+      <div class="local-note"><svg class="ic"><use href="#i-lock"></use></svg><span>本地运行 · 数据与凭证不出机</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="eyebrow" id="page-eyebrow">OVERVIEW</div>
+        <h1 id="page-title">数据总览</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="range-switch" id="global-range" title="切换统计时间范围">
+          <button type="button" data-days="30">近 30 天</button>
+          <button type="button" data-days="90" class="active">近 90 天</button>
+          <button type="button" data-days="0">全部</button>
+        </div>
+        <button class="btn btn-ghost" id="btn-export-quick"><svg class="ic"><use href="#i-download"></use></svg><span>导出</span></button>
+        <button class="btn btn-primary" id="btn-sync-quick"><svg class="ic"><use href="#i-refresh"></use></svg><span>立即同步</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ============ 总览 ============ -->
+      <section id="view-overview" class="view active">
+        <div class="kpi-grid" id="ov-kpis"></div>
+        <div class="quality-strip" id="ov-quality"></div>
+        <div class="insight-row" id="ov-insights"></div>
+
+        <div class="dash-grid">
+          <article class="panel span-8">
+            <div class="panel-head">
+              <div><div class="panel-kicker">TREND</div><h3>阅读趋势与发文节奏</h3><p id="ov-trend-sub">每日阅读人数与发文篇数</p></div>
+              <div class="panel-note" id="ov-range-note">近 90 天</div>
+            </div>
+            <div id="chart-trend" class="chart chart-lg"></div>
+          </article>
+          <article class="panel span-4">
+            <div class="panel-head">
+              <div><div class="panel-kicker">AUDIENCE</div><h3>粉丝增长</h3><p>累计关注人数曲线</p></div>
+              <div class="panel-note" id="ov-fans-delta"></div>
+            </div>
+            <div id="chart-fans" class="chart chart-lg"></div>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-head">
+              <div><div class="panel-kicker">CHANNELS</div><h3>传播渠道构成</h3><p>各渠道阅读人数占比</p></div>
+            </div>
+            <div id="chart-channel" class="chart chart-md"></div>
+            <div class="channel-legend" id="ov-channel-legend"></div>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-head">
+              <div><div class="panel-kicker">MATRIX</div><h3>完读率 × 阅读人数</h3><p>点击圆点查看详情 · 金色虚线为中位数</p></div>
+            </div>
+            <div id="chart-scatter" class="chart chart-md"></div>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-head">
+              <div><div class="panel-kicker">TOPICS</div><h3>标签表现</h3><p>各标签下文章阅读人数中位数</p></div>
+            </div>
+            <div class="tag-bars" id="ov-tags"></div>
+          </article>
+
+          <article class="panel span-12">
+            <div class="panel-head">
+              <div><div class="panel-kicker">TOP CONTENT</div><h3>高阅读内容</h3><p>按累计阅读人数（UV）排序，点击卡片查看详情</p></div>
+              <button class="link-btn" data-goto="articles">查看全部内容 <svg class="ic"><use href="#i-chev-r"></use></svg></button>
+            </div>
+            <div class="top-grid" id="ov-top"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 内容库 ============ -->
+      <section id="view-articles" class="view">
+        <div class="panel table-panel">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="ic"><use href="#i-search"></use></svg>
+              <input id="art-search" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off">
+            </div>
+            <div class="filter-group">
+              <select id="art-tag" class="select" title="按标签筛选"><option value="">全部标签</option></select>
+              <div class="seg" id="art-original">
+                <button type="button" data-v="" class="active">全部</button>
+                <button type="button" data-v="1">原创</button>
+                <button type="button" data-v="0">转载</button>
+              </div>
+              <select id="art-sort" class="select" title="排序方式">
+                <option value="latest">最新发布</option>
+                <option value="reads">阅读人数最高</option>
+                <option value="interaction">互动率最高</option>
+                <option value="finish">完读率最高</option>
+                <option value="shares">分享人数最多</option>
+              </select>
+            </div>
+          </div>
+          <div class="date-bar" id="art-date-bar">
+            <span class="date-bar-label"><svg class="ic"><use href="#i-calendar"></use></svg>发表日期</span>
+            <div class="date-bar-controls">
+              <select id="art-year" class="select select-sm date-select" title="按年份筛选" aria-label="按年份筛选"><option value="">全部年份</option></select>
+              <select id="art-month" class="select select-sm date-select" title="按月份筛选" aria-label="按月份筛选"><option value="">全部月份</option></select>
+              <select id="art-day" class="select select-sm date-select" title="按日期筛选" aria-label="按日期筛选" disabled><option value="">全部日期</option></select>
+            </div>
+            <button type="button" class="date-clear hidden" id="art-date-clear"><svg class="ic"><use href="#i-x"></use></svg>清除日期</button>
+            <span class="date-bar-hint" id="art-date-hint">选年份或月份缩小范围，再按日精确定位</span>
+          </div>
+          <div class="result-meta" id="art-result-meta">加载中…</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:300px">内容</th>
+                  <th>发布日期</th>
+                  <th>标签</th>
+                  <th class="num">阅读人数</th>
+                  <th>完读率</th>
+                  <th class="num">分享</th>
+                  <th class="num">互动率</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="art-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="art-pagination"></div>
+        </div>
+      </section>
+
+      <!-- ============ 数据采集 ============ -->
+      <section id="view-collect" class="view">
+        <div class="collect-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">CONNECTION</div><h3>接入公众号后台会话</h3><p>利用已登录的 Chrome 会话，无需账号密码</p></div>
+            </div>
+            <div class="conn-tabs" id="conn-tabs">
+              <button type="button" data-conn="cdp" class="active">Chrome 浏览器</button>
+              <button type="button" data-conn="manual">Cookie 手动</button>
+              <button type="button" data-conn="demo">演示数据</button>
+            </div>
+
+            <div class="conn-pane" id="pane-cdp">
+              <ol class="steps">
+                <li><span class="step-no">1</span><div><b>开启远程调试开关</b><p>在 Chrome 地址栏打开 <code>chrome://inspect/#remote-debugging</code>，勾选 <em>Allow remote debugging for this browser instance</em>。</p></div></li>
+                <li><span class="step-no">2</span><div><b>保持公众号后台登录</b><p>确认 <code>mp.weixin.qq.com</code> 已登录，并保留任意后台标签页打开。</p></div></li>
+                <li><span class="step-no">3</span><div><b>连接并校验</b><p>点击下方按钮；浏览器若弹出授权提示，请选择「允许」。Cookie 仅在内存中用于本次采集。</p></div></li>
+              </ol>
+              <div class="conn-row">
+                <label class="field-label">浏览器</label>
+                <select id="cdp-browser" class="select">
+                  <option value="chrome">Google Chrome</option>
+                  <option value="chromium">Chromium</option>
+                  <option value="edge">Microsoft Edge</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-block" id="btn-connect-cdp"><svg class="ic"><use href="#i-wifi"></use></svg><span>检测并连接 Chrome</span></button>
+              <div class="inline-msg" id="cdp-msg"></div>
+              <div class="session-card" id="cdp-session"></div>
+            </div>
+
+            <div class="conn-pane hidden" id="pane-manual">
+              <div class="inline-note"><svg class="ic"><use href="#i-lock"></use></svg><span>凭证仅保存在当前服务进程内存中，不写入数据库、日志或导出文件；关闭服务后自动失效。</span></div>
+              <label class="field-label" for="manual-token">后台地址或 token</label>
+              <input id="manual-token" class="text-input" type="text" placeholder="粘贴带 token= 的后台链接，或直接填数字 token" autocomplete="off" spellcheck="false">
+              <label class="field-label" for="manual-cookie">Cookie</label>
+              <textarea id="manual-cookie" class="text-input code-area" rows="5" placeholder="F12 → Network → 任意 mp.weixin.qq.com 请求 → Request Headers → 复制完整 Cookie 值" spellcheck="false"></textarea>
+              <button class="btn btn-primary btn-block" id="btn-connect-manual"><svg class="ic"><use href="#i-check"></use></svg><span>验证并连接会话</span></button>
+              <div class="inline-msg" id="manual-msg"></div>
+              <div class="session-card" id="manual-session"></div>
+              <details class="mini-help"><summary>如何找到 Cookie 和 token？</summary><p>登录公众号后台后，按 F12 打开开发者工具 → Network（网络）→ 刷新页面 → 点击任意一条发往 <code>mp.weixin.qq.com</code> 的请求 → 在 Request Headers 中复制完整 Cookie。token 是后台地址栏中 <code>token=</code> 后面的一串数字。</p></details>
+            </div>
+
+            <div class="conn-pane hidden" id="pane-demo">
+              <div class="demo-card">
+                <div class="demo-badge"><svg class="ic"><use href="#i-spark"></use></svg>DEMO</div>
+                <h4>先用演示数据体验完整工作台</h4>
+                <p>包含一家产品 / 阅读类公众号的 72 篇内容、183 天粉丝增长与各渠道阅读数据，所有数字均为虚构示例。</p>
+                <ul class="demo-points">
+                  <li>浏览总览、内容库、标签表现与导出看板</li>
+                  <li>载入会覆盖当前文章、统计与同步记录；已有草稿会保留</li>
+                  <li>连接真实公众号后重新同步即可切换为你的数据</li>
+                </ul>
+                <button class="btn btn-primary btn-block" id="btn-load-demo"><svg class="ic"><use href="#i-spark"></use></svg><span>载入演示数据</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">SYNC</div><h3>发起一次数据同步</h3><p>近 30 天 / 90 天 / 全部，或按年 / 月 / 日自选日期区间</p></div>
+            </div>
+            <div class="form-block">
+              <label class="field-label">采集范围</label>
+              <div class="seg seg-lg seg-block sync-range-seg" id="sync-days">
+                <button type="button" data-days="30">近 30 天</button>
+                <button type="button" data-days="90" class="active">近 90 天</button>
+                <button type="button" data-days="0">全部历史</button>
+                <button type="button" data-days="custom">自选日期</button>
+              </div>
+              <div class="sync-date-range hidden" id="sync-date-range">
+                <div class="sync-date-row">
+                  <span class="sync-date-label">开始</span>
+                  <select id="sync-start-year" class="select" aria-label="开始年份"></select>
+                  <select id="sync-start-month" class="select" aria-label="开始月份"></select>
+                  <select id="sync-start-day" class="select" aria-label="开始日期"></select>
+                </div>
+                <div class="sync-date-row">
+                  <span class="sync-date-label">结束</span>
+                  <select id="sync-end-year" class="select" aria-label="结束年份"></select>
+                  <select id="sync-end-month" class="select" aria-label="结束月份"></select>
+                  <select id="sync-end-day" class="select" aria-label="结束日期"></select>
+                </div>
+                <div class="sync-date-error" id="sync-date-error"></div>
+                <p class="sync-date-note">按发表日期闭区间采集，起止相同即只采当天；文章、统计、粉丝增长与渠道趋势都限定在该区间。</p>
+              </div>
+            </div>
+            <div class="check-list">
+              <label class="check-row"><input type="checkbox" checked disabled><span class="check-box"></span><div><b>内容与发表记录</b><small>标题、摘要、链接、发布时间、原创标记等</small></div><em>必选</em></label>
+              <label class="check-row"><input type="checkbox" id="opt-stats" checked disabled><span class="check-box"></span><div><b>文章级统计</b><small>阅读人数 UV、分享人数、完读率、送达阅读率</small></div><em>必选</em></label>
+              <label class="check-row"><input type="checkbox" id="opt-growth" checked><span class="check-box"></span><div><b>粉丝增长曲线</b><small>每日新增、取关、累计粉丝</small></div></label>
+              <label class="check-row"><input type="checkbox" id="opt-trend" checked><span class="check-box"></span><div><b>每日渠道趋势</b><small>各传播渠道阅读人数与发文节奏</small></div></label>
+            </div>
+            <div class="sync-mode-hint" id="sync-hint"></div>
+            <button class="btn btn-primary btn-block btn-lg" id="btn-start-sync"><svg class="ic"><use href="#i-refresh"></use></svg><span>开始同步</span></button>
+            <div class="progress-box hidden" id="sync-progress-box">
+              <div class="progress-top"><span id="sync-stage">准备中…</span><b id="sync-percent">0%</b></div>
+              <div class="progress-track"><i id="sync-bar" style="width:0%"></i></div>
+              <div class="log-list" id="sync-logs"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="collect-lower">
+          <article class="panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">WAREHOUSE</div><h3>本地数据仓库</h3><p>已落盘的数据规模与最近同步状态</p></div>
+              <button class="link-btn" id="btn-rebuild-from-collect"><svg class="ic"><use href="#i-refresh"></use></svg>重建导出</button>
+            </div>
+            <div class="warehouse-grid" id="warehouse-grid"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">HISTORY</div><h3>同步记录</h3><p>最近 8 次同步任务</p></div>
+            </div>
+            <div class="history-list" id="history-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 内容工坊 ============ -->
+      <section id="view-studio" class="view">
+        <div class="studio-layout">
+          <aside class="panel draft-side">
+            <div class="draft-side-head">
+              <div><div class="panel-kicker">DRAFTS</div><h3>选题与草稿</h3></div>
+              <button class="btn btn-primary btn-sm" id="btn-new-draft"><svg class="ic"><use href="#i-plus"></use></svg><span>新建</span></button>
+            </div>
+            <div class="draft-list" id="draft-list"></div>
+          </aside>
+          <article class="panel studio-editor" id="studio-editor">
+            <div class="editor-empty" id="editor-empty">
+              <div class="empty-art"><svg class="ic"><use href="#i-edit"></use></svg></div>
+              <h3>把下一个选题，写成一篇好文章</h3>
+              <p>左侧选择草稿，或新建一个选题开始写作。支持 Markdown、实时预览与一键复制排版到公众号后台。</p>
+              <button class="btn btn-primary" id="btn-new-draft-empty"><svg class="ic"><use href="#i-plus"></use></svg><span>新建草稿</span></button>
+            </div>
+            <div class="editor-wrap hidden" id="editor-wrap">
+              <div class="editor-head">
+                <input class="title-input" id="draft-title" placeholder="输入文章标题…" maxlength="120">
+                <div class="editor-meta-row">
+                  <label><span>状态</span><select id="draft-status" class="select select-sm"><option value="idea">选题</option><option value="draft">草稿</option><option value="ready">待发布</option><option value="published">已发布</option></select></label>
+                  <label><span>计划发布</span><input type="date" id="draft-date" class="text-input text-sm"></label>
+                  <label><span>作者</span><input type="text" id="draft-author" class="text-input text-sm" placeholder="作者名" maxlength="40"></label>
+                  <label><span>排版主题</span><select id="draft-theme" class="select select-sm"><option value="ink">墨韵</option><option value="tech">清蓝</option><option value="warm">暖橘</option></select></label>
+                </div>
+                <input class="meta-input" id="draft-tags" placeholder="标签，用逗号分隔，如：AI 观察, 效率工具" maxlength="160">
+                <textarea class="meta-input digest-area" id="draft-digest" rows="2" placeholder="摘要：会显示在分享卡片和标题下方…" maxlength="240"></textarea>
+              </div>
+              <div class="editor-toolbar">
+                <div class="seg" id="editor-mode">
+                  <button type="button" data-mode="split" class="active">分栏</button>
+                  <button type="button" data-mode="write">编辑</button>
+                  <button type="button" data-mode="preview">预览</button>
+                </div>
+                <div class="editor-actions">
+                  <span class="save-state" id="draft-save-state">已保存</span>
+                  <button class="btn btn-ghost btn-sm" id="btn-delete-draft" title="删除草稿"><svg class="ic"><use href="#i-trash"></use></svg></button>
+                  <button class="btn btn-ghost btn-sm" id="btn-export-draft"><svg class="ic"><use href="#i-download"></use></svg><span>导出 HTML</span></button>
+                  <button class="btn btn-ghost btn-sm" id="btn-copy-rich"><svg class="ic"><use href="#i-copy"></use></svg><span>复制排版</span></button>
+                  <button class="btn btn-primary btn-sm" id="btn-save-draft"><svg class="ic"><use href="#i-save"></use></svg><span>保存</span></button>
+                </div>
+              </div>
+              <div class="editor-body mode-split" id="editor-body">
+                <textarea id="draft-body" class="md-editor" spellcheck="false" placeholder="用 Markdown 开始写作…&#10;&#10;## 小标题&#10;&#10;正文段落，支持 **加粗**、引用、列表与图片。"></textarea>
+                <div class="preview-wrap">
+                  <div class="preview-paper theme-ink" id="draft-preview"></div>
+                </div>
+              </div>
+              <div class="editor-foot">
+                <span id="draft-stats">0 字 · 约 0 分钟读完</span>
+                <span class="hint">排版完成后点击「复制排版」，到公众号后台编辑器直接粘贴即可保留样式。</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 导出与看板 ============ -->
+      <section id="view-exports" class="view">
+        <div class="exports-grid">
+          <article class="panel report-panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">STANDALONE REPORT</div><h3>独立 HTML 数据看板</h3><p>单个离线文件，内置 30 天 / 90 天 / 全部三种视图，可分享、打印或存为 PDF</p></div>
+            </div>
+            <a class="report-preview" id="report-preview-link" target="_blank" rel="noopener" title="打开独立看板">
+              <iframe id="report-frame" title="独立看板预览" tabindex="-1"></iframe>
+              <span class="report-preview-mask"><span>打开完整看板 <svg class="ic"><use href="#i-arrow-ur"></use></svg></span></span>
+            </a>
+            <div class="report-meta">
+              <div><span>生成时间</span><b id="export-generated-at">—</b></div>
+              <div><span>文件大小</span><b id="export-html-size">—</b></div>
+              <div><span>数据口径</span><b>离线内嵌 · 无外部依赖</b></div>
+            </div>
+            <div class="report-actions">
+              <a class="btn btn-primary" id="btn-open-report" target="_blank" rel="noopener"><svg class="ic"><use href="#i-eye"></use></svg><span>打开 HTML 看板</span></a>
+              <button class="btn btn-ghost" id="btn-rebuild-exports"><svg class="ic"><use href="#i-refresh"></use></svg><span>重新生成</span></button>
+              <a class="btn btn-ghost" id="btn-download-zip"><svg class="ic"><use href="#i-download"></use></svg><span>下载全部 ZIP</span></a>
+            </div>
+          </article>
+
+          <article class="panel files-panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">DATA FILES</div><h3>CSV 数据文件</h3><p>UTF-8 BOM 编码，可直接用 Excel / WPS 打开</p></div>
+            </div>
+            <div class="file-list" id="export-files"></div>
+          </article>
+        </div>
+
+        <div class="exports-lower">
+          <article class="panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">DEFINITIONS</div><h3>指标口径说明</h3><p>看板与导出文件共用同一套计算逻辑</p></div>
+            </div>
+            <div class="def-grid">
+              <div class="def-item"><b>阅读人数（UV）</b><p>来自文章级统计的累计阅读人数，是分析的主口径。列表页的阅读数仅在缺少统计时作为回退，不与 UV 混算。</p></div>
+              <div class="def-item"><b>完读率 / 送达阅读率</b><p>完读率为读完人数占阅读人数的比例；送达阅读率为阅读人数占送达人数的比例。CSV 中保留 0–1 小数，便于二次计算。</p></div>
+              <div class="def-item"><b>互动率</b><p>（分享人数 + 在看数 + 点赞数 + 留言数）÷ 阅读人数。分享人数优先取文章级统计，其余取列表数据。</p></div>
+              <div class="def-item"><b>粉丝净增</b><p>优先用累计粉丝曲线做差分，避免后台新增 / 取关字段口径不一致带来的偏差；T+1 出数，当日新发文章暂无统计属正常。</p></div>
+              <div class="def-item"><b>标签表现</b><p>按文章标签聚合计算阅读人数中位数，一篇内容可属于多个标签；同步真实数据时会按标题关键词自动打上初始标签，可在内容库详情中修改。</p></div>
+              <div class="def-item"><b>采集频率与风控</b><p>真实同步按 1.0–1.5 秒 / 次限速；遇到后台频率限制（ret=200013）应立即停止并等待 30–60 分钟，不要连续重试。</p></div>
+            </div>
+          </article>
+
+          <article class="panel settings-panel">
+            <div class="panel-head">
+              <div><div class="panel-kicker">SETTINGS</div><h3>账号与看板设置</h3><p>修改后会同步写入导出的 HTML 看板</p></div>
+            </div>
+            <form id="settings-form" autocomplete="off">
+              <label class="field-label" for="set-account">公众号名称</label>
+              <input class="text-input" id="set-account" type="text" maxlength="40" placeholder="例如：山窗札记">
+              <label class="field-label" for="set-tagline">一句话简介</label>
+              <input class="text-input" id="set-tagline" type="text" maxlength="80" placeholder="显示在看板标题下方">
+              <label class="field-label" for="set-title">看板标题</label>
+              <input class="text-input" id="set-title" type="text" maxlength="60" placeholder="例如：公众号运营数据看板">
+              <button class="btn btn-primary btn-block" type="submit" id="btn-save-settings"><svg class="ic"><use href="#i-save"></use></svg><span>保存设置并更新看板</span></button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="drawer-root"></div>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+
+<div class="boot-mask" id="boot-mask"><div class="boot-card"><div class="brand-seal">观</div><b>正在整理工作台…</b><span>读取本地数据与导出看板</span></div></div>
+
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
